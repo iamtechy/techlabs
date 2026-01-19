@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLabs | IT Services • Business Automation • Microsoft Solutions</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-elevated: #1a1a24;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            --text: #ffffff;
+            --text-muted: #8a8a9a;
+            --text-dim: #5a5a6a;
+            --accent: #0066ff;
+            --accent-glow: rgba(0, 102, 255, 0.4);
+            --accent-secondary: #00d4aa;
+            --gradient: linear-gradient(135deg, #0066ff 0%, #00d4aa 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        /* Utility */
+        .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s;
+        }
+
+        header.scrolled {
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 32px;
+            width: auto;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--text);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 30px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 100%;
+            background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 60%);
+            opacity: 0.3;
+            animation: pulse-glow 8s ease-in-out infinite;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 60%;
+            height: 80%;
+            background: radial-gradient(ellipse, rgba(0, 212, 170, 0.2) 0%, transparent 60%);
+            opacity: 0.2;
+            animation: pulse-glow 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.2; }
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-label span {
+            color: var(--accent-secondary);
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 7vw, 5rem);
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+            letter-spacing: -0.03em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 80px;
+            padding-top: 48px;
+            border-top: 1px solid var(--border);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Partners */
+        .partners {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .partners-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .partners-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            white-space: nowrap;
+        }
+
+        .partners-logos {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .partner-logo {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            opacity: 0.6;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .partner-logo:hover {
+            opacity: 1;
+        }
+
+        /* Services */
+        .services {
+            padding: 140px 0;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 80px;
+        }
+
+        .section-header.center {
+            text-align: center;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.25rem, 4vw, 3.25rem);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 32px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            transition: all 0.3s;
+        }
+
+        .service-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--accent);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .service-card:hover .service-icon svg {
+            stroke: white;
+        }
+
+        .service-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .service-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .service-feature {
+            padding: 6px 12px;
+            background: var(--bg-elevated);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* Solutions */
+        .solutions {
+            padding: 140px 0;
+            background: var(--bg-card);
+            position: relative;
+        }
+
+        .solutions::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse 50% 50% at 80% 20%, rgba(0, 102, 255, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .solution-visual {
+            position: relative;
+        }
+
+        .solution-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .solution-item {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+        }
+
+        .solution-item:hover {
+            border-color: var(--accent);
+            transform: translateX(8px);
+        }
+
+        .solution-item-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-elevated);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .solution-item-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent-secondary);
+        }
+
+        .solution-item h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .solution-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .solutions-content .btn {
+            margin-top: 32px;
+        }
+
+        /* Process */
+        .process {
+            padding: 140px 0;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 80px;
+        }
+
+        .process-step {
+            position: relative;
+            padding-left: 0;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 36px;
+            left: 50%;
+            width: calc(100% + 32px);
+            height: 1px;
+            background: var(--border);
+        }
+
+        .process-step:last-child::before {
+            display: none;
+        }
+
+        .process-number {
+            width: 72px;
+            height: 72px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .process-step h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .process-step p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 140px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-card);
+            border-radius: 32px;
+            margin: 0 32px;
+        }
+
+        .cta-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 70%;
+            height: 150%;
+            background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 60%);
+            opacity: 0.2;
+        }
+
+        .cta-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            right: -10%;
+            width: 60%;
+            height: 120%;
+            background: radial-gradient(ellipse, rgba(0, 212, 170, 0.2) 0%, transparent 60%);
+            opacity: 0.15;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 80px 32px;
+        }
+
+        .cta h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 0 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 64px;
+            margin-bottom: 64px;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-brand .logo-img {
+            height: 28px;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .footer-col h4 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-dim);
+            margin-bottom: 24px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 14px;
+        }
+
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--text);
+        }
+
+        .footer-bottom {
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: var(--text-dim);
+            transition: color 0.2s;
+        }
+
+        .footer-social a:hover {
+            color: var(--text);
+        }
+
+        /* Mobile */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--text);
+        }
+
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .solutions-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-step::before {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-dark);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 140px 0 80px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 32px;
+            }
+
+            .partners-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .cta-bg {
+                margin: 0 16px;
+                border-radius: 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <img src="logo-horizontal.png" alt="TechLabs" class="logo-img">
+            </a>
+            <button class="nav-toggle" onclick="document.querySelector('nav').classList.toggle('active')">
+                <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#solutions">Solutions</a>
+                <a href="#process">Process</a>
+                <a href="#contact" class="btn btn-primary">Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="grid-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-label">
+                    <span>●</span> Microsoft Solutions Partner
+                </div>
+                <h1>Enterprise IT.<br><span class="gradient-text">Intelligently automated.</span></h1>
+                <p>We architect, deploy, and manage technology infrastructure for growing businesses. From Microsoft 365 and endpoint security to AI-powered automation—your complete IT partner.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        Schedule Assessment
+                        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                    <a href="#services" class="btn btn-ghost">View Services</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">500+</div>
+                        <div class="stat-label">Endpoints Managed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">99.9%</div>
+                        <div class="stat-label">Uptime SLA</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">&lt;15min</div>
+                        <div class="stat-label">Response Time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="partners">
+        <div class="container partners-inner">
+            <span class="partners-label">Trusted Technologies</span>
+            <div class="partners-logos">
+                <div class="partner-logo">
+                    <!-- Microsoft Logo -->
+                    <svg width="24" height="24" viewBox="0 0 23 23" fill="none">
+                        <rect width="11" height="11" fill="#F25022"/>
+                        <rect x="12" width="11" height="11" fill="#7FBA00"/>
+                        <rect y="12" width="11" height="11" fill="#00A4EF"/>
+                        <rect x="12" y="12" width="11" height="11" fill="#FFB900"/>
+                    </svg>
+                    Microsoft
+                </div>
+                <div class="partner-logo">
+                    <!-- Azure Logo -->
+                    <svg width="24" height="24" viewBox="0 0 96 96" fill="none">
+                        <defs>
+                            <linearGradient id="azure-grad" x1="58.972" y1="7.411" x2="52.788" y2="87.849" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#114A8B"/>
+                                <stop offset="1" stop-color="#0669BC"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M33.338 6.544h26.038l-27.03 80.087a4.152 4.152 0 0 1-3.933 2.824H8.149a4.145 4.145 0 0 1-3.928-5.47L29.404 9.368a4.152 4.152 0 0 1 3.934-2.825z" fill="url(#azure-grad)"/>
+                        <path d="M71.175 60.261H41.117a1.911 1.911 0 0 0-1.305 3.309l26.532 24.762a4.171 4.171 0 0 0 2.846 1.121h23.618L71.175 60.26z" fill="#0078D4"/>
+                        <path d="M33.338 6.544a4.118 4.118 0 0 0-3.943 2.879L4.252 83.931a4.144 4.144 0 0 0 3.908 5.524h20.787a4.144 4.144 0 0 0 3.942-2.879l5.674-16.59 19.541 18.206a4.194 4.194 0 0 0 2.723 1.263H92.81L71.175 60.26l-32.673.004L59.424 6.544H33.338z" fill="url(#azure-grad)"/>
+                    </svg>
+                    Azure
+                </div>
+                <div class="partner-logo">
+                    <!-- Intune Logo -->
+                    <svg width="24" height="24" viewBox="0 0 96 96" fill="none">
+                        <path d="M90.667 48c0 23.564-19.103 42.667-42.667 42.667S5.333 71.564 5.333 48 24.436 5.333 48 5.333 90.667 24.436 90.667 48z" fill="#0078D4"/>
+                        <path d="M48 26.667c-11.782 0-21.333 9.551-21.333 21.333S36.218 69.333 48 69.333 69.333 59.782 69.333 48 59.782 26.667 48 26.667zm0 32c-5.891 0-10.667-4.776-10.667-10.667S42.109 37.333 48 37.333 58.667 42.109 58.667 48 53.891 58.667 48 58.667z" fill="white"/>
+                    </svg>
+                    Intune
+                </div>
+                <div class="partner-logo">
+                    <!-- Copilot Logo -->
+                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                        <defs>
+                            <linearGradient id="copilot-grad-1" x1="13.32" y1="-5.13" x2="22.09" y2="33.05" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#0FAFFF"/>
+                                <stop offset=".48" stop-color="#0867D2"/>
+                                <stop offset="1" stop-color="#0078D4"/>
+                            </linearGradient>
+                            <linearGradient id="copilot-grad-2" x1="17.49" y1="33.95" x2="11.13" y2="1.88" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#33D1A5"/>
+                                <stop offset=".47" stop-color="#0D9F78"/>
+                                <stop offset="1" stop-color="#0078D4"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M10.5 28c-3.04 0-5.5-2.46-5.5-5.5 0-1.66.74-3.15 1.9-4.16A6.5 6.5 0 0 1 16 9.5V9h1v.5a6.5 6.5 0 0 1 6.1 8.84A5.5 5.5 0 0 1 21.5 28h-11z" fill="url(#copilot-grad-1)"/>
+                        <path d="M21.5 28c3.04 0 5.5-2.46 5.5-5.5 0-1.66-.74-3.15-1.9-4.16A6.5 6.5 0 0 0 16 9.5V9h-1v.5a6.5 6.5 0 0 0-6.1 8.84A5.5 5.5 0 0 0 10.5 28h11z" fill="url(#copilot-grad-2)"/>
+                        <path d="M16 9v.5a6.5 6.5 0 0 0-6.1 8.84 5.47 5.47 0 0 0-1.54 2.41c.36.16.75.25 1.14.25h11c.4 0 .78-.09 1.14-.25a5.47 5.47 0 0 0-1.54-2.41A6.5 6.5 0 0 0 16 9.5V9z" fill="#5AE2BF" fill-opacity=".3"/>
+                    </svg>
+                    Copilot
+                </div>
+                <div class="partner-logo">
+                    <!-- Defender Logo (Shield) -->
+                    <svg width="24" height="24" viewBox="0 0 48 48" fill="none">
+                        <path d="M24 4L6 12v12c0 11.11 7.67 21.47 18 24 10.33-2.53 18-12.89 18-24V12L24 4z" fill="#0078D4"/>
+                        <path d="M24 4L6 12v12c0 11.11 7.67 21.47 18 24V4z" fill="#005A9E"/>
+                        <path d="M21 28l-5-5 2.83-2.83L21 22.34l8.17-8.17L32 17 21 28z" fill="white"/>
+                    </svg>
+                    Defender
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-tag">What We Do</span>
+                <h2>Complete managed IT services for modern business</h2>
+                <p>From cloud infrastructure to endpoint security, we provide the full spectrum of IT services your business needs to operate securely and efficiently.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/>
+                        </svg>
+                    </div>
+                    <h3>Microsoft 365 Administration</h3>
+                    <p>Complete M365 deployment, migration, and ongoing management. Exchange Online, SharePoint, Teams, and OneDrive configured for your business.</p>
+                    <div class="service-features">
+                        <span class="service-feature">Exchange Online</span>
+                        <span class="service-feature">SharePoint</span>
+                        <span class="service-feature">Teams</span>
+                        <span class="service-feature">License Management</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                        </svg>
+                    </div>
+                    <h3>Endpoint Security & Management</h3>
+                    <p>Microsoft Intune deployment with conditional access, Defender for Endpoint, and zero-trust security architecture across all devices.</p>
+                    <div class="service-features">
+                        <span class="service-feature">Intune MDM</span>
+                        <span class="service-feature">Defender</span>
+                        <span class="service-feature">Zero Trust</span>
+                        <span class="service-feature">Conditional Access</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/>
+                        </svg>
+                    </div>
+                    <h3>AI & Business Automation</h3>
+                    <p>Deploy Microsoft Copilot across your organization. Build intelligent workflows with Power Automate and Azure AI services.</p>
+                    <div class="service-features">
+                        <span class="service-feature">Copilot</span>
+                        <span class="service-feature">Power Automate</span>
+                        <span class="service-feature">Azure OpenAI</span>
+                        <span class="service-feature">Custom AI</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/>
+                        </svg>
+                    </div>
+                    <h3>Network Infrastructure</h3>
+                    <p>Enterprise networking design and deployment. Firewall configuration, VPN setup, SD-WAN, and 24/7 network monitoring.</p>
+                    <div class="service-features">
+                        <span class="service-feature">Firewall</span>
+                        <span class="service-feature">VPN</span>
+                        <span class="service-feature">SD-WAN</span>
+                        <span class="service-feature">Monitoring</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/>
+                        </svg>
+                    </div>
+                    <h3>24/7 Helpdesk & Support</h3>
+                    <p>Always-on IT support with guaranteed response times. Remote and on-site support, proactive monitoring, and dedicated account management.</p>
+                    <div class="service-features">
+                        <span class="service-feature">24/7 Support</span>
+                        <span class="service-feature">RMM</span>
+                        <span class="service-feature">vCIO</span>
+                        <span class="service-feature">On-site</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+                        </svg>
+                    </div>
+                    <h3>Compliance & Backup</h3>
+                    <p>Meet regulatory requirements with HIPAA, SOC 2, and PCI compliance consulting. Enterprise backup with tested disaster recovery.</p>
+                    <div class="service-features">
+                        <span class="service-feature">HIPAA</span>
+                        <span class="service-feature">SOC 2</span>
+                        <span class="service-feature">Backup</span>
+                        <span class="service-feature">DR Planning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions -->
+    <section class="solutions" id="solutions">
+        <div class="container solutions-grid">
+            <div class="solutions-content">
+                <span class="section-tag">Why TechLabs</span>
+                <h2>Technology partnership that scales with you</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-top: 20px; line-height: 1.7;">We're not just another IT vendor. We become an extension of your team—understanding your business goals and aligning technology to achieve them.</p>
+                <ul style="margin-top: 32px; list-style: none;">
+                    <li style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px;">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--accent-secondary)" style="flex-shrink: 0; margin-top: 3px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span style="color: var(--text-muted);">Flat-rate, predictable pricing with no hidden fees</span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px;">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--accent-secondary)" style="flex-shrink: 0; margin-top: 3px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span style="color: var(--text-muted);">Strategic vCIO services included with managed plans</span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px;">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--accent-secondary)" style="flex-shrink: 0; margin-top: 3px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span style="color: var(--text-muted);">Same-day response guaranteed in your SLA</span>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 12px;">
+                        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--accent-secondary)" style="flex-shrink: 0; margin-top: 3px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span style="color: var(--text-muted);">Local support team in your time zone</span>
+                    </li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Talk to an Expert</a>
+            </div>
+            <div class="solution-visual">
+                <div class="solution-stack">
+                    <div class="solution-item">
+                        <div class="solution-item-icon">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Managed Devices</h4>
+                            <p>Windows, Mac, iOS, Android fleet management</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-item-icon">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Identity & Access</h4>
+                            <p>Entra ID, SSO, MFA, privileged access management</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-item-icon">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Analytics & Reporting</h4>
+                            <p>Real-time dashboards and executive reporting</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-item-icon">
+                            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0m-15 0H3m16.5 0H21m-1.5 0H12m-8.457 3.077l1.41-.513m14.095-5.13l1.41-.513M5.106 17.785l1.15-.964m11.49-9.642l1.149-.964M7.501 19.795l.75-1.3m7.5-12.99l.75-1.3m-6.063 16.658l.26-1.477m2.605-14.772l.26-1.477m0 17.726l-.26-1.477M10.698 4.614l-.26-1.477M16.5 19.794l-.75-1.299M7.5 4.205L12 12m6.894 5.785l-1.149-.964M6.256 7.178l-1.15-.964m15.352 8.864l-1.41-.513M4.954 9.435l-1.41-.514M12.002 12l-3.75 6.495"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Automation Engine</h4>
+                            <p>Custom workflows that eliminate manual tasks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-tag">How We Work</span>
+                <h2>From assessment to ongoing partnership</h2>
+                <p>A structured approach that minimizes disruption while maximizing the value of your technology investment.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="process-number">01</div>
+                    <h3>Discovery & Assessment</h3>
+                    <p>We audit your current infrastructure, identify gaps, and understand your business objectives to create a tailored roadmap.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">02</div>
+                    <h3>Architecture & Planning</h3>
+                    <p>Design your optimal IT environment with clear milestones, timelines, and success metrics defined upfront.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">03</div>
+                    <h3>Implementation</h3>
+                    <p>Execute migrations and deployments with minimal business disruption. We handle the heavy lifting while you focus on your work.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">04</div>
+                    <h3>Ongoing Management</h3>
+                    <p>Proactive monitoring, regular reviews, and continuous optimization ensure your technology evolves with your business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+        <div class="cta-bg"></div>
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to modernize your IT infrastructure?</h2>
+                <p>Schedule a free 30-minute assessment with our team. We'll review your current environment and identify opportunities for improvement—no strings attached.</p>
+                <div class="cta-buttons">
+                    <a href="/cdn-cgi/l/email-protection#7b131e1717143b0f1e1813171a190855181a" class="btn btn-primary">
+                        Schedule Free Assessment
+                        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                    <a href="tel:+1234567890" class="btn btn-ghost">Call Us Directly</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="logo-horizontal.png" alt="TechLabs" class="logo-img">
+                    <p>Enterprise IT services and business automation for growing companies. Microsoft solutions partner delivering managed services, security, and intelligent automation.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Microsoft 365</a></li>
+                        <li><a href="#services">Endpoint Security</a></li>
+                        <li><a href="#services">Business Automation</a></li>
+                        <li><a href="#services">Managed IT</a></li>
+                        <li><a href="#services">Compliance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="#solutions">SMB IT Services</a></li>
+                        <li><a href="#solutions">Enterprise Solutions</a></li>
+                        <li><a href="#solutions">Cloud Migration</a></li>
+                        <li><a href="#solutions">Security Audit</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechLabs. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="LinkedIn">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList
